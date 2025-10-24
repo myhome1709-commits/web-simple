@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelayanan Surat Desa</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #f5a623;
+            --accent-color: #7ed321;
+            --light-color: #f9f9f9;
+            --dark-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .services-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+            flex: 1;
+        }
+        
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 2rem;
+        }
+        
+        .service-button {
+            background-color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        
+        .service-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            background-color: #f0f8ff;
+        }
+        
+        .button-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .button-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .button-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .button-action {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .button-action:hover {
+            background-color: #3a7bc8;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #666;
+            background-color: white;
+            margin-top: auto;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .button-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .service-button {
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Pelayanan Surat Desa</h1>
+            <p>Layanan pengajuan surat secara online untuk warga desa</p>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="services-container">
+            <div class="button-grid" id="services-container">
+                <!-- Service buttons will be dynamically generated here -->
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Pelayanan Surat Desa. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data untuk 12 layanan surat
+        const services = [
+            {
+                id: 1,
+                name: "Surat Keterangan Domisili",
+                description: "Surat yang menerangkan tempat tinggal seseorang di wilayah desa",
+                icon: "🏠",
+                formUrl: "https://forms.gle/example1"
+            },
+            {
+                id: 2,
+                name: "Surat Keterangan Tidak Mampu",
+                description: "Surat yang menerangkan status ekonomi keluarga kurang mampu",
+                icon: "💰",
+                formUrl: "https://forms.gle/example2"
+            },
+            {
+                id: 3,
+                name: "Surat Keterangan Usaha",
+                description: "Surat yang menerangkan seseorang memiliki usaha di wilayah desa",
+                icon: "🏪",
+                formUrl: "https://forms.gle/example3"
+            },
+            {
+                id: 4,
+                name: "Surat Keterangan Kelahiran",
+                description: "Surat yang menerangkan kelahiran seorang anak di wilayah desa",
+                icon: "👶",
+                formUrl: "https://forms.gle/example4"
+            },
+            {
+                id: 5,
+                name: "Surat Keterangan Kematian",
+                description: "Surat yang menerangkan kematian seseorang di wilayah desa",
+                icon: "⚰️",
+                formUrl: "https://forms.gle/example5"
+            },
+            {
+                id: 6,
+                name: "Surat Keterangan Belum Menikah",
+                description: "Surat yang menerangkan status seseorang belum menikah",
+                icon: "💍",
+                formUrl: "https://forms.gle/example6"
+            },
+            {
+                id: 7,
+                name: "Surat Pengantar SKCK",
+                description: "Surat pengantar untuk mengajukan Surat Keterangan Catatan Kepolisian",
+                icon: "👮",
+                formUrl: "https://forms.gle/example7"
+            },
+            {
+                id: 8,
+                name: "Surat Keterangan Penghasilan",
+                description: "Surat yang menerangkan jumlah penghasilan seseorang",
+                icon: "💵",
+                formUrl: "https://forms.gle/example8"
+            },
+            {
+                id: 9,
+                name: "Surat Keterangan Beda Nama",
+                description: "Surat yang menerangkan perbedaan penulisan nama pada dokumen",
+                icon: "📝",
+                formUrl: "https://forms.gle/example9"
+            },
+            {
+                id: 10,
+                name: "Surat Keterangan Ahli Waris",
+                description: "Surat yang menerangkan ahli waris dari seseorang yang telah meninggal",
+                icon: "📜",
+                formUrl: "https://forms.gle/example10"
+            },
+            {
+                id: 11,
+                name: "Surat Keterangan Janda/Duda",
+                description: "Surat yang menerangkan status seseorang sebagai janda atau duda",
+                icon: "💔",
+                formUrl: "https://forms.gle/example11"
+            },
+            {
+                id: 12,
+                name: "Surat Pengantar Nikah",
+                description: "Surat pengantar untuk keperluan pernikahan di KUA",
+                icon: "💒",
+                formUrl: "https://forms.gle/example12"
+            }
+        ];
+
+        // Fungsi untuk membuat button layanan
+        function createServiceButton(service) {
+            return `
+                <div class="service-button" onclick="window.open('${service.formUrl}', '_blank')">
+                    <div class="button-icon">${service.icon}</div>
+                    <div class="button-title">${service.name}</div>
+                    <div class="button-description">${service.description}</div>
+                    <div class="button-action">Ajukan Sekarang</div>
+                </div>
+            `;
+        }
+
+        // Fungsi untuk menampilkan semua layanan
+        function displayServices() {
+            const container = document.getElementById('services-container');
+            container.innerHTML = services.map(service => createServiceButton(service)).join('');
+        }
+
+        // Menampilkan layanan saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', displayServices);
+    </script>
+</body>
+</html>
